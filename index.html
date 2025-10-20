@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Regularización Fiscal 2025 Mateo Valera - NOVAVENTURE PROJECTS S.L.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .input-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #667eea;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            color: #2a5298;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .input-group input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 24px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .input-group input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .slider-group {
+            margin-top: 15px;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: #dee2e6;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .slider-value {
+            min-width: 100px;
+            text-align: right;
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 18px;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.2s;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .result-card h3 {
+            color: #2a5298;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        .result-card .value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+        
+        .result-card .subtext {
+            color: #6c757d;
+            font-size: 13px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 15px 35px rgba(240, 147, 251, 0.4);
+        }
+        
+        .highlight-box .label {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .highlight-box .amount {
+            font-size: 56px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .highlight-box .deadline {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .breakdown-table {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .breakdown-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .breakdown-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .breakdown-table td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .breakdown-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .breakdown-table .total-row {
+            background: #e7f3ff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .breakdown-table .total-row td {
+            color: #1e3c72;
+            border-top: 3px solid #667eea;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .warning-box strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .info-box strong {
+            color: #0c5460;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .irpf-section {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 3px solid #4caf50;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .irpf-section h2 {
+            color: #2e7d32;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .irpf-input-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .irpf-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .irpf-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .irpf-table th {
+            background: #4caf50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+        
+        .irpf-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+        
+        .irpf-table .subtotal-row {
+            background: #f1f8e9;
+            font-weight: 600;
+            color: #558b2f;
+        }
+        
+        .irpf-table .total-row {
+            background: #c8e6c9;
+            font-weight: bold;
+            font-size: 16px;
+            color: #2e7d32;
+        }
+        
+        .resultado-irpf {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .resultado-irpf .label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .resultado-irpf .amount {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .resultado-irpf.devolver {
+            border: 3px solid #4caf50;
+        }
+        
+        .resultado-irpf.devolver .amount {
+            color: #4caf50;
+        }
+        
+        .resultado-irpf.pagar {
+            border: 3px solid #f44336;
+        }
+        
+        .resultado-irpf.pagar .amount {
+            color: #f44336;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .highlight-box .amount {
+                font-size: 40px;
+            }
+            
+            .result-card .value {
+                font-size: 24px;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧮 Calculadora de Regularización Fiscal 2025<br><span style="font-size: 20px; font-weight: 500;">Mateo Valera - NOVAVENTURE PROJECTS S.L.</span></h1>
+            <p>Entregas a cuenta - Empresa paga cuota RETA (3.768€ anuales)</p>
+        </div>
+        
+        <div class="content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>💰 Total Recibido a Cuenta (Neto)</label>
+                    <input type="number" id="totalRecibido" value="23300" min="0" max="100000" step="100">
+                    <div class="slider-group">
+                        <div class="slider-container">
+                            <input type="range" id="sliderTotal" min="0" max="100000" step="100" value="23300">
+                            <span class="slider-value" id="sliderTotalValue">23.300 €</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>📊 Distribución: % Salario vs Dividendo</label>
+                    <div class="slider-group">
+                        <div class="slider-container">
+                            <span style="min-width: 80px;">Salario</span>
+                            <input type="range" id="sliderDistribucion" min="0" max="100" step="5" value="25">
+                            <span style="min-width: 80px; text-align: right;">Dividendo</span>
+                        </div>
+                        <div style="text-align: center; margin-top: 10px; font-weight: bold; color: #1e3c72;">
+                            <span id="porcentajeSalario">25</span>% Salario / 
+                            <span id="porcentajeDividendo">75</span>% Dividendo
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="warning-box" id="warningBox" style="display: none;">
+                <strong>⚠️ Advertencia</strong>
+                <span id="warningMessage"></span>
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>💼 Salario Bruto</h3>
+                    <div class="value" id="salarioBruto">11.232 €</div>
+                    <div class="subtext">Según distribución elegida</div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>🎁 Retribución Especie</h3>
+                    <div class="value">3.768 €</div>
+                    <div class="subtext">Cuota RETA pagada por empresa</div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>📋 Base Retención Total</h3>
+                    <div class="value" id="baseRetencion">15.000 €</div>
+                    <div class="subtext">Salario + RETA (para retención 20% en 2026: ≤15.000€)</div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>💎 Dividendos Brutos</h3>
+                    <div class="value" id="dividendosBruto">21.770 €</div>
+                    <div class="subtext">Retención escalonada 19-21%</div>
+                </div>
+            </div>
+            
+            <div class="breakdown-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th style="text-align: right;">Bruto</th>
+                            <th style="text-align: right;">Retención</th>
+                            <th style="text-align: right;">Neto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="breakdownBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="highlight-box">
+                <div class="label">🏦 Total a Ingresar en Hacienda</div>
+                <div class="amount" id="totalHacienda">9.702 €</div>
+                <div class="deadline">📅 Regularización anual - Plazo: Antes del 20 enero 2026</div>
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-card" style="border-left-color: #dc3545;">
+                    <h3>📋 Modelo 111</h3>
+                    <div class="value" id="modelo111">5.250 €</div>
+                    <div class="subtext">Retenciones IRPF nómina (35%)</div>
+                </div>
+                
+                <div class="result-card" style="border-left-color: #28a745;">
+                    <h3>💎 Modelo 123</h3>
+                    <div class="value" id="modelo123">4.452 €</div>
+                    <div class="subtext">Retenciones IRPF dividendos</div>
+                </div>
+            </div>
+            
+            <div class="info-box" id="cumpleRequisito" style="background: #d4edda; border-left-color: #28a745;">
+                <strong style="color: #155724;">✅ Cumple Requisito para 2026</strong>
+                Rendimientos del trabajo 2025: <strong>15.000€</strong> (límite ≤15.000€)<br>
+                En 2026 podrás solicitar retención del 20% (vs 35% actual)
+            </div>
+            
+            <div class="irpf-section">
+                <h2>📊 Simulación Declaración IRPF 2025 (Murcia)</h2>
+                
+                <div class="irpf-input-section">
+                    <div class="input-row">
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label>🏠 Ingresos por Alquileres (anuales)</label>
+                            <input type="number" id="alquileresAnuales" value="7200" min="0" max="100000" step="100">
+                        </div>
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label>🔧 % Gastos Deducibles Alquiler</label>
+                            <input type="number" id="gastosAlquiler" value="40" min="0" max="100" step="5">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="irpf-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="background: #2e7d32;">BASE IMPONIBLE GENERAL</th>
+                                <th style="text-align: right; background: #2e7d32;">Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="2">Rendimientos del trabajo</td>
+                                <td style="text-align: right;" id="irpfRdtosTrabajo">15.000,00 €</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Ingresos alquileres</td>
+                                <td style="text-align: right;" id="irpfAlquileresIngreso">7.200,00 €</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Menos: Gastos deducibles alquiler</td>
+                                <td style="text-align: right; color: #d32f2f;" id="irpfAlquileresGastos">-2.880,00 €</td>
+                            </tr>
+                            <tr class="subtotal-row">
+                                <td colspan="2"><strong>BASE IMPONIBLE GENERAL</strong></td>
+                                <td style="text-align: right;" id="irpfBaseGeneral"><strong>19.320,00 €</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="irpf-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="background: #2e7d32;">BASE IMPONIBLE DEL AHORRO</th>
+                                <th style="text-align: right; background: #2e7d32;">Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="2">Dividendos</td>
+                                <td style="text-align: right;" id="irpfDividendos">21.770,00 €</td>
+                            </tr>
+                            <tr class="subtotal-row">
+                                <td colspan="2"><strong>BASE IMPONIBLE AHORRO</strong></td>
+                                <td style="text-align: right;" id="irpfBaseAhorro"><strong>21.770,00 €</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="irpf-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="background: #388e3c;">CUOTA ÍNTEGRA</th>
+                                <th style="text-align: right; background: #388e3c;">Estatal</th>
+                                <th style="text-align: right; background: #388e3c;">Autonómica</th>
+                                <th style="text-align: right; background: #388e3c;">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cuota general (trabajo + alquileres)</td>
+                                <td style="text-align: right;" id="irpfCuotaGeneralEstatal">1.450,00 €</td>
+                                <td style="text-align: right;" id="irpfCuotaGeneralAutonomica">1.280,00 €</td>
+                                <td style="text-align: right;" id="irpfCuotaGeneral">2.730,00 €</td>
+                            </tr>
+                            <tr>
+                                <td>Cuota ahorro (dividendos)</td>
+                                <td style="text-align: right;" id="irpfCuotaAhorroEstatal">2.226,00 €</td>
+                                <td style="text-align: right;" id="irpfCuotaAhorroAutonomica">2.226,00 €</td>
+                                <td style="text-align: right;" id="irpfCuotaAhorro">4.452,00 €</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>CUOTA TOTAL</strong></td>
+                                <td style="text-align: right;" id="irpfCuotaTotalEstatal"><strong>3.676,00 €</strong></td>
+                                <td style="text-align: right;" id="irpfCuotaTotalAutonomica"><strong>3.506,00 €</strong></td>
+                                <td style="text-align: right;" id="irpfCuotaTotal"><strong>7.182,00 €</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="irpf-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="background: #43a047;">RETENCIONES PRACTICADAS</th>
+                                <th style="text-align: right; background: #43a047;">Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Retenciones nómina (Modelo 111)</td>
+                                <td style="text-align: right;" id="irpfRetNomina">5.250,00 €</td>
+                            </tr>
+                            <tr>
+                                <td>Retenciones dividendos (Modelo 123)</td>
+                                <td style="text-align: right;" id="irpfRetDividendos">4.452,00 €</td>
+                            </tr>
+                            <tr>
+                                <td>Retenciones alquileres (19% estimado)</td>
+                                <td style="text-align: right;" id="irpfRetAlquileres">1.368,00 €</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>TOTAL RETENCIONES</strong></td>
+                                <td style="text-align: right;" id="irpfRetTotal"><strong>11.070,00 €</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="resultado-irpf devolver" id="resultadoIRPF">
+                    <div class="label">RESULTADO DECLARACIÓN RENTA 2025</div>
+                    <div class="amount" id="resultadoAmount">-3.888 €</div>
+                    <div style="font-size: 18px; font-weight: 600; margin-top: 10px; color: #2e7d32;" id="resultadoTexto">
+                        ✅ A DEVOLVER
+                    </div>
+                    <div style="font-size: 14px; margin-top: 15px; color: #666;">
+                        Cuota: <span id="resumenCuota">7.182€</span> | 
+                        Retenciones: <span id="resumenRetenciones">11.070€</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <strong>✅ Verificación Final</strong>
+                <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 10px;">
+                    <span>Total recibido neto en tu cuenta:</span>
+                    <strong id="verificacionRecibido">23.300,00 €</strong>
+                    
+                    <span>Retenciones a pagar a Hacienda:</span>
+                    <strong id="verificacionRetenciones" style="color: #dc3545;">-9.702,00 €</strong>
+                    
+                    <span>Cuota RETA (pagada por empresa):</span>
+                    <strong style="color: #6c757d;">-3.768,00 €</strong>
+                    
+                    <span style="margin-top: 10px; padding-top: 10px; border-top: 2px solid #17a2b8; font-weight: 600; color: #0c5460;">
+                        Coste total para la empresa:
+                    </span>
+                    <strong style="margin-top: 10px; padding-top: 10px; border-top: 2px solid #17a2b8; color: #0c5460;" id="costeEmpresa">
+                        36.770,00 €
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        'use strict';
+        
+        const RETA = 3768;
+        const LIMITE_RDTOS_TRABAJO = 15000;
+        
+        const tramosGeneralEstatal = [
+            { hasta: 12450, tipo: 0.095 },
+            { hasta: 20200, tipo: 0.12 },
+            { hasta: 35200, tipo: 0.15 },
+            { hasta: 60000, tipo: 0.185 },
+            { hasta: 300000, tipo: 0.225 },
+            { hasta: Infinity, tipo: 0.245 }
+        ];
+        
+        const tramosGeneralMurcia = [
+            { hasta: 12450, tipo: 0.095 },
+            { hasta: 20200, tipo: 0.12 },
+            { hasta: 34000, tipo: 0.15 },
+            { hasta: 60000, tipo: 0.185 },
+            { hasta: Infinity, tipo: 0.22 }
+        ];
+        
+        const tramosAhorro = [
+            { hasta: 6000, tipo: 0.095 },
+            { hasta: 50000, tipo: 0.105 },
+            { hasta: 200000, tipo: 0.115 },
+            { hasta: Infinity, tipo: 0.13 }
+        ];
+        
+        function formatEuro(valor) {
+            const numero = parseFloat(valor);
+            if (isNaN(numero)) {
+                console.warn('Valor no numérico pasado a formatEuro:', valor);
+                return '0,00';
+            }
+            
+            return new Intl.NumberFormat('es-ES', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(numero);
+        }
+        
+        function calcularCuotaTramos(base, tramos) {
+            if (base < 0) base = 0;
+            
+            let cuota = 0;
+            let baseAnterior = 0;
+            
+            for (let tramo of tramos) {
+                if (base > tramo.hasta) {
+                    cuota += (tramo.hasta - baseAnterior) * tramo.tipo;
+                    baseAnterior = tramo.hasta;
+                } else {
+                    cuota += (base - baseAnterior) * tramo.tipo;
+                    break;
+                }
+            }
+            
+            return cuota;
+        }
+        
+        function calcularRetencionDividendos(dividendoBruto) {
+            if (dividendoBruto < 0) return 0;
+            
+            if (dividendoBruto <= 6000) {
+                return dividendoBruto * 0.19;
+            } else {
+                return 6000 * 0.19 + (dividendoBruto - 6000) * 0.21;
+            }
+        }
+        
+        function calcularDividendoBrutoNecesario(dividendoNeto) {
+            if (dividendoNeto < 0) return 0;
+            if (dividendoNeto === 0) return 0;
+            
+            let brutoEstimado = dividendoNeto / 0.79;
+            const tolerancia = 0.01;
+            const maxIteraciones = 20;
+            
+            for (let i = 0; i < maxIteraciones; i++) {
+                const retencion = calcularRetencionDividendos(brutoEstimado);
+                const netoCalculado = brutoEstimado - retencion;
+                const error = dividendoNeto - netoCalculado;
+                
+                if (Math.abs(error) < tolerancia) {
+                    break;
+                }
+                
+                brutoEstimado += error / 0.79;
+            }
+            
+            return brutoEstimado;
+        }
+        
+        function actualizarElementoSeguro(id, valor) {
+            const elemento = document.getElementById(id);
+            if (elemento) {
+                elemento.textContent = valor;
+            } else {
+                console.warn(`Elemento con id '${id}' no encontrado en el DOM`);
+            }
+        }
+        
+        function calcularTodo() {
+            try {
+                const totalRecibido = Math.max(0, parseFloat(document.getElementById('totalRecibido')?.value) || 0);
+                const porcentajeSalario = Math.max(0, Math.min(100, parseFloat(document.getElementById('sliderDistribucion')?.value) || 0));
+                const alquileresAnuales = Math.max(0, parseFloat(document.getElementById('alquileresAnuales')?.value) || 0);
+                const gastosAlquilerPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('gastosAlquiler')?.value) || 0)) / 100;
+                
+                const netoSalarioObjetivo = (totalRecibido * porcentajeSalario) / 100;
+                const netoDividendoObjetivo = totalRecibido - netoSalarioObjetivo;
+                
+                const salarioBruto = (netoSalarioObjetivo + RETA * 0.35) / 0.65;
+                
+                const baseRetencion = salarioBruto + RETA;
+                const retencionSalario = baseRetencion * 0.35;
+                const netoSalarioReal = salarioBruto - retencionSalario;
+                
+                const dividendoBruto = calcularDividendoBrutoNecesario(netoDividendoObjetivo);
+                const retencionDividendos = calcularRetencionDividendos(dividendoBruto);
+                const netoDividendoReal = dividendoBruto - retencionDividendos;
+                
+                const totalBruto = salarioBruto + RETA + dividendoBruto;
+                const totalRetenciones = retencionSalario + retencionDividendos;
+                const costeEmpresa = salarioBruto + RETA + dividendoBruto;
+                
+                const gastosAlquiler = alquileresAnuales * gastosAlquilerPct;
+                const rdtosAlquilerNeto = alquileresAnuales - gastosAlquiler;
+                const retencionAlquileres = alquileresAnuales * 0.19;
+                
+                const baseGeneral = baseRetencion + rdtosAlquilerNeto;
+                const baseAhorro = dividendoBruto;
+                
+                const cuotaGeneralEstatal = calcularCuotaTramos(baseGeneral, tramosGeneralEstatal);
+                const cuotaGeneralAutonomica = calcularCuotaTramos(baseGeneral, tramosGeneralMurcia);
+                const cuotaGeneral = cuotaGeneralEstatal + cuotaGeneralAutonomica;
+                
+                const cuotaAhorroEstatal = calcularCuotaTramos(baseAhorro, tramosAhorro);
+                const cuotaAhorroAutonomica = calcularCuotaTramos(baseAhorro, tramosAhorro);
+                const cuotaAhorro = cuotaAhorroEstatal + cuotaAhorroAutonomica;
+                
+                const cuotaTotal = cuotaGeneral + cuotaAhorro;
+                const totalRetencionesIRPF = retencionSalario + retencionDividendos + retencionAlquileres;
+                const resultadoIRPF = totalRetencionesIRPF - cuotaTotal;
+                
+                const warningBox = document.getElementById('warningBox');
+                const warningMessage = document.getElementById('warningMessage');
+                
+                if (warningBox && warningMessage) {
+                    if (baseRetencion > LIMITE_RDTOS_TRABAJO) {
+                        warningBox.style.display = 'block';
+                        warningBox.style.background = '#fff3cd';
+                        warningBox.style.borderColor = '#ffc107';
+                        warningMessage.innerHTML = `⚠️ Los rendimientos del trabajo son ${formatEuro(baseRetencion)}€, superando el límite de 15.000€. En 2026 NO podrás solicitar retención reducida del 20%.`;
+                    } else {
+                        warningBox.style.display = 'none';
+                    }
+                }
+                
+                actualizarElementoSeguro('salarioBruto', formatEuro(salarioBruto) + ' €');
+                actualizarElementoSeguro('baseRetencion', formatEuro(baseRetencion) + ' €');
+                actualizarElementoSeguro('dividendosBruto', formatEuro(dividendoBruto) + ' €');
+                actualizarElementoSeguro('modelo111', formatEuro(retencionSalario) + ' €');
+                actualizarElementoSeguro('modelo123', formatEuro(retencionDividendos) + ' €');
+                actualizarElementoSeguro('totalHacienda', formatEuro(totalRetenciones) + ' €');
+                actualizarElementoSeguro('verificacionRecibido', formatEuro(totalRecibido) + ' €');
+                actualizarElementoSeguro('verificacionRetenciones', '-' + formatEuro(totalRetenciones) + ' €');
+                actualizarElementoSeguro('costeEmpresa', formatEuro(costeEmpresa) + ' €');
+                
+                actualizarElementoSeguro('irpfRdtosTrabajo', formatEuro(baseRetencion) + ' €');
+                actualizarElementoSeguro('irpfAlquileresIngreso', formatEuro(alquileresAnuales) + ' €');
+                actualizarElementoSeguro('irpfAlquileresGastos', '-' + formatEuro(gastosAlquiler) + ' €');
+                actualizarElementoSeguro('irpfBaseGeneral', formatEuro(baseGeneral) + ' €');
+                actualizarElementoSeguro('irpfDividendos', formatEuro(dividendoBruto) + ' €');
+                actualizarElementoSeguro('irpfBaseAhorro', formatEuro(baseAhorro) + ' €');
+                actualizarElementoSeguro('irpfCuotaGeneralEstatal', formatEuro(cuotaGeneralEstatal) + ' €');
+                actualizarElementoSeguro('irpfCuotaGeneralAutonomica', formatEuro(cuotaGeneralAutonomica) + ' €');
+                actualizarElementoSeguro('irpfCuotaGeneral', formatEuro(cuotaGeneral) + ' €');
+                actualizarElementoSeguro('irpfCuotaAhorroEstatal', formatEuro(cuotaAhorroEstatal) + ' €');
+                actualizarElementoSeguro('irpfCuotaAhorroAutonomica', formatEuro(cuotaAhorroAutonomica) + ' €');
+                actualizarElementoSeguro('irpfCuotaAhorro', formatEuro(cuotaAhorro) + ' €');
+                actualizarElementoSeguro('irpfCuotaTotalEstatal', formatEuro(cuotaGeneralEstatal + cuotaAhorroEstatal) + ' €');
+                actualizarElementoSeguro('irpfCuotaTotalAutonomica', formatEuro(cuotaGeneralAutonomica + cuotaAhorroAutonomica) + ' €');
+                actualizarElementoSeguro('irpfCuotaTotal', formatEuro(cuotaTotal) + ' €');
+                actualizarElementoSeguro('irpfRetNomina', formatEuro(retencionSalario) + ' €');
+                actualizarElementoSeguro('irpfRetDividendos', formatEuro(retencionDividendos) + ' €');
+                actualizarElementoSeguro('irpfRetAlquileres', formatEuro(retencionAlquileres) + ' €');
+                actualizarElementoSeguro('irpfRetTotal', formatEuro(totalRetencionesIRPF) + ' €');
+                
+                const resultadoDiv = document.getElementById('resultadoIRPF');
+                const resultadoAmount = document.getElementById('resultadoAmount');
+                const resultadoTexto = document.getElementById('resultadoTexto');
+                
+                if (resultadoDiv && resultadoAmount && resultadoTexto) {
+                    if (resultadoIRPF > 0) {
+                        resultadoDiv.className = 'resultado-irpf devolver';
+                        resultadoAmount.textContent = '-' + formatEuro(resultadoIRPF) + ' €';
+                        resultadoTexto.innerHTML = '✅ A DEVOLVER';
+                        resultadoTexto.style.color = '#4caf50';
+                    } else {
+                        resultadoDiv.className = 'resultado-irpf pagar';
+                        resultadoAmount.textContent = '+' + formatEuro(Math.abs(resultadoIRPF)) + ' €';
+                        resultadoTexto.innerHTML = '⚠️ A PAGAR';
+                        resultadoTexto.style.color = '#f44336';
+                    }
+                }
+                
+                actualizarElementoSeguro('resumenCuota', formatEuro(cuotaTotal) + '€');
+                actualizarElementoSeguro('resumenRetenciones', formatEuro(totalRetencionesIRPF) + '€');
+                
+                const breakdownBody = document.getElementById('breakdownBody');
+                if (breakdownBody) {
+                    breakdownBody.innerHTML = `
+                        <tr>
+                            <td><strong>Nómina 2025</strong></td>
+                            <td style="text-align: right;">${formatEuro(salarioBruto)} €</td>
+                            <td style="text-align: right;">-${formatEuro(retencionSalario)} €</td>
+                            <td style="text-align: right;">${formatEuro(netoSalarioReal)} €</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Retrib. especie (RETA)</strong></td>
+                            <td style="text-align: right;">${formatEuro(RETA)} €</td>
+                            <td style="text-align: right; color: #6c757d;">incluida ↑</td>
+                            <td style="text-align: right;">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividendos 2025</strong></td>
+                            <td style="text-align: right;">${formatEuro(dividendoBruto)} €</td>
+                            <td style="text-align: right;">-${formatEuro(retencionDividendos)} €</td>
+                            <td style="text-align: right;">${formatEuro(netoDividendoReal)} €</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>TOTAL</strong></td>
+                            <td style="text-align: right;"><strong>${formatEuro(totalBruto)} €</strong></td>
+                            <td style="text-align: right;"><strong>-${formatEuro(totalRetenciones)} €</strong></td>
+                            <td style="text-align: right;"><strong>${formatEuro(totalRecibido)} €</strong></td>
+                        </tr>
+                    `;
+                }
+                
+                const cumpleRequisito = document.getElementById('cumpleRequisito');
+                if (cumpleRequisito) {
+                    if (baseRetencion <= LIMITE_RDTOS_TRABAJO) {
+                        cumpleRequisito.style.background = '#d4edda';
+                        cumpleRequisito.style.borderLeftColor = '#28a745';
+                        cumpleRequisito.innerHTML = `
+                            <strong style="color: #155724;">✅ Cumple Requisito para 2026</strong>
+                            Rendimientos del trabajo 2025: <strong>${formatEuro(baseRetencion)}€</strong> (límite ≤15.000€)<br>
+                            En 2026 podrás solicitar retención del 20% (vs 35% actual)
+                        `;
+                    } else {
+                        cumpleRequisito.style.background = '#f8d7da';
+                        cumpleRequisito.style.borderLeftColor = '#dc3545';
+                        cumpleRequisito.innerHTML = `
+                            <strong style="color: #721c24;">❌ NO Cumple Requisito para 2026</strong>
+                            Rendimientos del trabajo 2025: <strong>${formatEuro(baseRetencion)}€</strong> (excede límite de 15.000€)<br>
+                            En 2026 seguirás con retención del 35%
+                        `;
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Error en calcularTodo():', error);
+                const warningBox = document.getElementById('warningBox');
+                const warningMessage = document.getElementById('warningMessage');
+                if (warningBox && warningMessage) {
+                    warningBox.style.display = 'block';
+                    warningBox.style.background = '#f8d7da';
+                    warningBox.style.borderColor = '#dc3545';
+                    warningMessage.innerHTML = '<strong style="color: #721c24;">❌ Error:</strong> Ha ocurrido un error en los cálculos. Por favor, verifica los datos introducidos.';
+                }
+            }
+        }
+        
+        function inicializarEventListeners() {
+            const totalRecibidoInput = document.getElementById('totalRecibido');
+            const sliderTotal = document.getElementById('sliderTotal');
+            const sliderTotalValue = document.getElementById('sliderTotalValue');
+            
+            if (totalRecibidoInput && sliderTotal && sliderTotalValue) {
+                totalRecibidoInput.addEventListener('input', function() {
+                    const valor = Math.max(0, parseFloat(this.value) || 0);
+                    sliderTotal.value = valor;
+                    sliderTotalValue.textContent = formatEuro(valor) + ' €';
+                    calcularTodo();
+                });
+                
+                sliderTotal.addEventListener('input', function() {
+                    const valor = Math.max(0, parseFloat(this.value) || 0);
+                    totalRecibidoInput.value = valor;
+                    sliderTotalValue.textContent = formatEuro(valor) + ' €';
+                    calcularTodo();
+                });
+            }
+            
+            const sliderDistribucion = document.getElementById('sliderDistribucion');
+            const porcentajeSalario = document.getElementById('porcentajeSalario');
+            const porcentajeDividendo = document.getElementById('porcentajeDividendo');
+            
+            if (sliderDistribucion && porcentajeSalario && porcentajeDividendo) {
+                sliderDistribucion.addEventListener('input', function() {
+                    const valor = Math.max(0, Math.min(100, parseFloat(this.value) || 0));
+                    porcentajeSalario.textContent = valor;
+                    porcentajeDividendo.textContent = 100 - valor;
+                    calcularTodo();
+                });
+            }
+            
+            const alquileresInput = document.getElementById('alquileresAnuales');
+            const gastosInput = document.getElementById('gastosAlquiler');
+            
+            if (alquileresInput) {
+                alquileresInput.addEventListener('input', calcularTodo);
+                alquileresInput.addEventListener('change', calcularTodo);
+            }
+            
+            if (gastosInput) {
+                gastosInput.addEventListener('input', calcularTodo);
+                gastosInput.addEventListener('change', calcularTodo);
+            }
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                inicializarEventListeners();
+                calcularTodo();
+            });
+        } else {
+            inicializarEventListeners();
+            calcularTodo();
+        }
+    </script>
+</body>
+</html>
